@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Buddha Chat</title>
+  <meta name="theme-color" content="#111317" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/logo.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <section id="deviceScreen" class="screen center-screen">
+      <div class="auth-card glass">
+        <div class="brand-block">
+          <img src="/logo.svg" class="brand-icon" alt="Buddha Chat" />
+          <div>
+            <h1>Buddha Chat</h1>
+            <p>Выбери устройство, чтобы быстро настроить установку и уведомления.</p>
+          </div>
+        </div>
+        <div class="device-grid">
+          <button class="primary large" data-device="iphone">iPhone</button>
+          <button class="secondary large" data-device="android">Android</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="installScreen" class="screen center-screen hidden">
+      <div class="auth-card glass">
+        <div class="brand-block">
+          <img src="/logo.svg" class="brand-icon" alt="Buddha Chat" />
+          <div>
+            <h1 id="installTitle">Установка</h1>
+            <p id="installLead">Короткая инструкция для твоего устройства.</p>
+          </div>
+        </div>
+        <div id="installSteps" class="steps"></div>
+        <div class="stack-gap">
+          <button id="enableNotifications" class="primary">Включить уведомления</button>
+          <button id="installContinue" class="secondary">Продолжить</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="authScreen" class="screen center-screen hidden">
+      <div class="auth-card glass">
+        <div class="brand-block large-brand">
+          <img src="/logo.svg" class="brand-icon large" alt="Buddha Chat" />
+          <div>
+            <h1>Buddha Chat</h1>
+            <p>Минималистичный мессенджер с личными чатами, push-уведомлениями и аудиозвонками 1 на 1.</p>
+          </div>
+        </div>
+        <div class="segmented">
+          <button id="loginTab" class="segment active">Вход</button>
+          <button id="registerTab" class="segment">Регистрация</button>
+        </div>
+        <form id="loginForm" class="form stack-gap">
+          <input id="loginUsername" class="input" placeholder="Username" autocomplete="username" />
+          <input id="loginPassword" class="input" type="password" placeholder="Пароль" autocomplete="current-password" />
+          <button class="primary" type="submit">Войти</button>
+        </form>
+        <form id="registerForm" class="form stack-gap hidden">
+          <input id="registerEmail" class="input" placeholder="Email (необязательно)" autocomplete="email" />
+          <input id="registerUsername" class="input" placeholder="Username" autocomplete="username" />
+          <input id="registerPassword" class="input" type="password" placeholder="Пароль" autocomplete="new-password" />
+          <button class="primary" type="submit">Создать аккаунт</button>
+        </form>
+        <div id="authError" class="inline-error hidden"></div>
+      </div>
+    </section>
+
+    <section id="appScreen" class="screen hidden">
+      <div class="mobile-app">
+        <header class="app-topbar glass sticky-top">
+          <div class="top-brand">
+            <img src="/logo.svg" alt="Buddha Chat" />
+            <div>
+              <strong>Buddha Chat</strong>
+              <span>Личные переписки</span>
+            </div>
+          </div>
+          <button id="logoutBtn" class="ghost-btn">Выйти</button>
+        </header>
+
+        <div class="content-area">
+          <aside class="chat-list-pane" id="chatListPane">
+            <div class="search-panel glass">
+              <input id="searchInput" class="input" placeholder="Поиск по username" />
+              <div id="searchResults" class="search-results"></div>
+            </div>
+            <div id="chatList" class="chat-list"></div>
+            <div class="profile-card glass">
+              <div class="row-split"><span>Username</span><strong id="meUsername">—</strong></div>
+              <div class="row-split"><span>Email</span><strong id="meEmail">—</strong></div>
+              <button id="testPushBtn" class="secondary small hidden">Тестовый push</button>
+            </div>
+          </aside>
+
+          <section id="chatPane" class="chat-pane hidden">
+            <div class="chat-header glass sticky-top">
+              <button id="backToChats" class="icon-btn mobile-only">←</button>
+              <div class="chat-header-meta">
+                <div class="chat-title" id="chatTitle">Чат</div>
+                <div class="chat-subtitle">Личная переписка</div>
+              </div>
+              <button id="callBtn" class="icon-btn">📞</button>
+            </div>
+            <div id="messages" class="messages"></div>
+            <form id="messageForm" class="composer-shell glass sticky-bottom">
+              <label for="fileInput" class="icon-btn attach-btn">＋</label>
+              <input id="fileInput" type="file" class="hidden-file" />
+              <div class="composer-main">
+                <textarea id="messageInput" rows="1" placeholder="Напиши сообщение"></textarea>
+                <div id="fileName" class="file-chip hidden"></div>
+              </div>
+              <button id="sendBtn" class="send-btn" type="submit">➤</button>
+            </form>
+          </section>
+
+          <section id="chatEmpty" class="chat-empty">
+            <div class="empty-card glass">
+              <img src="/logo.svg" alt="Buddha Chat" />
+              <h2>Buddha Chat</h2>
+              <p>Найди пользователя по username сверху и начни личную переписку.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <div id="callOverlay" class="overlay hidden">
+      <div class="overlay-sheet glass">
+        <div class="overlay-head">
+          <div>
+            <div id="callTitle" class="call-title">Аудиозвонок</div>
+            <div id="callStatus" class="call-status"></div>
+          </div>
+          <button id="closeCallOverlay" class="icon-btn">✕</button>
+        </div>
+        <div class="call-actions">
+          <button id="acceptCall" class="primary hidden">Принять</button>
+          <button id="declineCall" class="secondary hidden">Отклонить</button>
+          <button id="endCall" class="danger hidden">Завершить</button>
+        </div>
+        <audio id="remoteAudio" autoplay playsinline></audio>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
